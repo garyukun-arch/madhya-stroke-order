@@ -59,6 +59,7 @@ D.forEach(k=>k.s.forEach((s,i)=>Object.assign(s,{n:i,c:k.name})));
 const put=(k,z,x,y)=>k.s.map(s=>({...s,p:s.p.map(p=>({...p,k:p.k.map(q=>[q[0]*z+x,q[1]*z+y,q[2],q[3],(q[4]||8)*z])}))})),
  duo=(name,sub,z,a,b)=>{const y=z*116/101,s=[...put(D[0],z,...a),...put(D[1],y,...b)];s[4].air=1300;return{name,sub,len:116*z,s,src:'筆の動きは動画を参考にした再現。ディヤのつなぎ方と命点の位置は推定。'}};
 D.push(duo('縦2文字','縦書きのマディヤ',.52,[240,0],[206,436]),duo('横2文字','横書きのマディヤ',.56,[14,190],[380,184]));
+D.unshift(...D.splice(2)); // タブの順: 縦2文字、横2文字、マ、ディヤ
 const $=i=>document.getElementById(i),cv=$('v'),g=cv.getContext('2d'),OX=60,N=58,DT=5,END=1700,R=Math.PI/180;
 let L=0,t=0,on=!matchMedia('(prefers-reduced-motion:reduce)').matches,slow=false,pen=false,only=-1,last=0,T,P,cur,done,lay,ghost;
 const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)},
