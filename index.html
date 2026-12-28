@@ -25,6 +25,8 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #v{display:block;margin:12px auto 10px;width:100%;max-width:calc(66vh*.88);aspect-ratio:.88;background:#fff;border:1.5px solid var(--ink)}
 #steps{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}
 #cap{min-height:3em;margin:0;font-weight:600}#cap b{color:var(--redtext);margin-right:.5em}
+#trace{border-color:var(--redtext);background:var(--redtext);color:#fff}#trace[aria-pressed=true]{background:#fff;color:var(--redtext)}
+#v.trace{touch-action:none;cursor:crosshair;border:3px solid var(--redtext);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 small{display:block;color:var(--mute);font-size:13px;margin-top:12px}
 @media(max-width:360px){button{font-size:14px}}
 </style></head><body><main>
@@ -37,8 +39,9 @@ small{display:block;color:var(--mute);font-size:13px;margin-top:12px}
 <div class="row" id="tabs"></div>
 <canvas id="v" width="880" height="1000" role="img" aria-label="平筆で梵字を書くアニメーション"></canvas>
 <p id="cap" aria-live="polite"></p>
+<div class="row"><button id="trace"></button></div>
 <div class="row" id="steps"></div>
-<div class="row"><button id="play"></button><button id="slow">ゆっくり</button><button id="pen">ボールペン</button></div>
+<div class="row"><button id="play"></button><button id="slow">ゆっくり</button><button id="redo" hidden>書き直す</button><button id="pen">ボールペン</button></div>
 <small id="src"></small>
 <style>@font-face{font-family:Bj;src:url(data:font/woff2;base64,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)}
 ul{list-style:none;margin:12px 0 0;padding:0 12px;background:#fff;border:1.5px solid var(--ink)}li{display:grid;grid-template-columns:5.5em minmax(0,1fr) 6.5em;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #d9d8e2}li:first-child{border-top:0}
@@ -81,7 +84,7 @@ const put=(k,z,x,y)=>k.s.map(s=>({...s,p:s.p.map(p=>({...p,k:p.k.map(q=>[q[0]*z+
 D.push(duo('縦2文字','縦書きのマディヤ',.52,[240,0],[206,436]),duo('横2文字','横書きのマディヤ',.56,[14,190],[380,184]));
 D.unshift(...D.splice(2)); // タブの順: 縦2文字、横2文字、マ、ディヤ
 const $=i=>document.getElementById(i),cv=$('v'),g=cv.getContext('2d'),OX=60,N=58,DT=5,END=1700,R=Math.PI/180;
-let L=0,t=0,on=!matchMedia('(prefers-reduced-motion:reduce)').matches,slow=false,pen=false,only=-1,last=0,T,P,cur,done,lay,ghost;
+let L=0,t=0,on=!matchMedia('(prefers-reduced-motion:reduce)').matches,slow=false,pen=false,only=-1,last=0,T,P,cur,done,lay,ghost,tr=null;
 const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)},
  noise=(i,x)=>{const a=Math.floor(x),f=x-a,u=f*f*(3-2*f);return hash(i*57+a)*(1-u)+hash(i*57+a+1)*u},
  mix=(a,b,f)=>a+(b-a)*f,sm=f=>f*f*(3-2*f),mk=()=>{const c=document.createElement('canvas');c.width=880;c.height=1000;const x=c.getContext('2d');x.translate(-OX,0);x.lineCap='round';x.lineJoin='round';return x};
@@ -97,7 +100,7 @@ function build(){const k=D[L];let c=0,prev=[820,60,35,1];
    for(let i=0;i<(p.hold||0)/DT;i++){const z=[...o.q[o.q.length-1]];z[5]=0;o.q.push(z)}});
   o.len=ink;o.b=o.a+o.q.length*DT;c=o.end=o.b+s.hold;prev=o.q[o.q.length-1];return o});
  P=c+END;ghost=mk();T.forEach((s,i)=>stamp(ghost,s,i,0,s.q.length,'#e8e7ef'));reset();
- $('steps').innerHTML=k.s.map((s,i)=>`<button data-i="${i}" aria-label="${s.c} ${s.n?s.n+'画目':'命点'}">${s.n?s.n+'画目':'命点'}</button>`).join('');$('src').textContent=k.src;cur=-1;ui();draw()}
+ $('steps').innerHTML=k.s.map((s,i)=>`<button data-i="${i}" aria-label="${s.c} ${s.n?s.n+'画目':'命点'}">${s.n?s.n+'画目':'命点'}</button>`).join('');$('src').textContent=k.src;cur=-1;if(tr)startTrace();ui();draw()}
 function reset(){done=T.map(()=>0);lay=T.map(mk)}
 // 平筆: 穂先に並んだ毛を1本ずつ動かし、墨が減るとかすれる
 function stamp(x,s,si,a,b,flat){const W=D[L].len,Z=W/116;for(let i=Math.max(1,a);i<b;i++){const p=s.q[i-1],q=s.q[i];if(!q[5]&&i>2)continue;
@@ -115,7 +118,35 @@ function brush(z,h){const W=D[L].len*z[3],c=Math.cos(z[2]*R),s=Math.sin(z[2]*R),
  const G=g.createLinearGradient(...up(60,0,0),...up(250,0,0));G.addColorStop(0,'rgba(116,74,45,1)');G.addColorStop(.5,'rgba(116,74,45,.75)');G.addColorStop(1,'rgba(116,74,45,0)');
  poly([up(60,1.04,-1),up(60,1.04,1),up(250,1.04,1),up(250,1.04,-1)],G);g.restore()}
 function line(s,n,col,w){if(n<2)return;g.strokeStyle=col;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(s.q[0][0],s.q[0][1]);for(let i=1;i<n;i+=2)g.lineTo(s.q[i][0],s.q[i][1]);g.lineTo(s.q[n-1][0],s.q[n-1][1]);g.stroke()}
-function draw(){let c=0;T.forEach((s,i)=>{if(t>=s.air)c=i});const n=T.map(s=>Math.max(0,Math.min(s.q.length,Math.floor((t-s.a)/DT))));
+// なぞり練習: 指の位置をお手本の線に沿って追い、終わりまで届いたら次の画へ進む
+function startTrace(){on=false;only=-1;tr={i:0,k:0,my:T.map(mk),live:null,id:null,ok:false,fin:false};aim(0)}
+function aim(i){tr.i=i;tr.k=0;tr.ok=tr.fin=false;tr.live=null;tr.hot=mk();stamp(tr.hot,T[i],i,0,T[i].q.length,'#ffd3d6');say(T[i].a>T[i].air?'赤い丸から、点線をなぞってね。':'そのまま続けて、点線をなぞってね。')}
+function say(m){const s=T[tr.i];$('cap').innerHTML=`<b>${T.length>4?D[L].s[tr.i].c+' ':''}${s.n?s.n+'画目':'命点'}</b>${m}`;[...$('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==tr.i))}
+function wipe(i){for(let j=i;j<T.length;j++)tr.my[j]=mk();tr.id=null;aim(i)}
+function ink(x,y){const s=T[tr.i],m=s.q[tr.k],Z=D[L].len/116;let v=tr.live;
+ if(!v){v=tr.live={n:s.n,len:1e9,q:[[x,y,m[2],m[3],m[4],0,0],[x+.1,y,m[2],m[3],m[4],0,0]]};track(x,y);if(!pen)stamp(tr.my[tr.i],v,tr.i,0,2);return}
+ const l=v.q[v.q.length-1],d=Math.hypot(x-l[0],y-l[1]),c=Math.ceil(d/(2.2*Z)),from=v.q.length,li=tr.i;if(d<.8)return;
+ for(let j=1;j<=c;j++){track(mix(l[0],x,j/c),mix(l[1],y,j/c));const a=v.q[v.q.length-1],w=T[tr.i].q[tr.k];
+  v.q.push([mix(l[0],x,j/c),mix(l[1],y,j/c),mix(a[2],w[2],.12),mix(a[3],w[3],.12),mix(a[4],w[4],.12),d/c,a[6]+d/c]);
+  if(tr.i!=li)break}
+ const o=tr.my[li];if(pen){o.strokeStyle=s.n?'#160f40':'#ff4a52';o.lineWidth=(s.n?13:26)*Math.sqrt(Z);o.beginPath();o.moveTo(l[0],l[1]);v.q.slice(from).forEach(q=>o.lineTo(q[0],q[1]));o.stroke()}else stamp(o,v,li,from,v.q.length);
+ if(tr.i!=li){const e=v.q[v.q.length-1];tr.live={n:T[tr.i].n,len:1e9,q:[e.slice()]}}}
+function track(x,y){if(tr.ok)return;const s=T[tr.i],q=s.q,tol=Math.max(D[L].len*.55,22*880/cv.clientWidth);let b=tol,k=-1;
+ for(let j=tr.k;j<q.length&&q[j][6]-q[tr.k][6]<=tol*1.2;j++){const d=Math.hypot(q[j][0]-x,q[j][1]-y);if(d<b-.01){b=d;k=j}}
+ if(k>=0)tr.k=k;
+ if(s.len-q[tr.k][6]<=(s.n?Math.min(tol*.5,s.len*.25):s.len*.6)){const n=T[tr.i+1];if(n&&n.a<=n.air){const v=tr.live;aim(tr.i+1);tr.live=v}else tr.ok=true}}
+function lift(){if(tr.ok){if(tr.i<T.length-1)aim(tr.i+1);else{tr.fin=true;tr.live=null;$('cap').innerHTML='<b>できた！</b>「書き直す」で、もう一度練習できるよ。'}}
+ else if(T[tr.i].q[tr.k][6]<T[tr.i].len*.08){if(T[tr.i].a>T[tr.i].air)tr.my[tr.i]=mk();tr.k=0;tr.live=null;say('赤い丸のところから始めてね。')}
+ else{tr.live=null;say('いいね。赤い丸から、続きをなぞってね。')}}
+function drawTrace(){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,880,1000);g.drawImage(ghost.canvas,0,0);if(!tr.fin)g.drawImage(tr.hot.canvas,0,0);
+ g.globalAlpha=.93;tr.my.forEach(l=>g.drawImage(l.canvas,0,0));g.globalAlpha=1;if(tr.fin||tr.ok)return;
+ g.translate(-OX,0);const s=T[tr.i],q=s.q,a=q[tr.k],e=q[q.length-1],r=880/cv.clientWidth;g.strokeStyle=g.fillStyle='#d3222f';g.lineWidth=2.5*r;g.lineCap=g.lineJoin='round';
+ g.setLineDash([.1,6*r]);g.beginPath();g.moveTo(a[0],a[1]);for(let j=tr.k;j<q.length;j+=2)g.lineTo(q[j][0],q[j][1]);g.stroke();g.setLineDash([]);
+ let b=q.length-1;while(b>0&&e[6]-q[b][6]<10*r)b--;const w=Math.atan2(e[1]-q[b][1],e[0]-q[b][0]);
+ if(s.n){g.beginPath();for(const d of[2.5,-2.5]){g.moveTo(e[0],e[1]);g.lineTo(e[0]+Math.cos(w+d)*10*r,e[1]+Math.sin(w+d)*10*r)}g.stroke()}
+ g.beginPath();g.arc(a[0],a[1],9*r,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(a[0],a[1],3.5*r,0,7);g.fill()}
+const spot=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left-cv.clientLeft)/cv.clientWidth*880+OX,(e.clientY-b.top-cv.clientTop)/cv.clientHeight*1000]};
+function draw(){if(tr)return drawTrace();let c=0;T.forEach((s,i)=>{if(t>=s.air)c=i});const n=T.map(s=>Math.max(0,Math.min(s.q.length,Math.floor((t-s.a)/DT))));
  if(n.some((v,i)=>v<done[i]))reset();
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,880,1000);g.drawImage(ghost.canvas,0,0);
  if(!pen){T.forEach((s,i)=>{if(n[i]>done[i]){stamp(lay[i],s,i,done[i],n[i]);done[i]=n[i]}});g.globalAlpha=.93;lay.forEach(l=>g.drawImage(l.canvas,0,0));g.globalAlpha=1}
@@ -127,13 +158,19 @@ function draw(){let c=0;T.forEach((s,i)=>{if(t>=s.air)c=i});const n=T.map(s=>Mat
  else{z=E;if(c==T.length-1){h=sm(Math.min(1,(t-s.b-s.end+s.b)/500>0?(t-s.end)/500:0));show=t<s.end+500}}
  if(show){if(pen){g.fillStyle='#ff4a52';g.globalAlpha=1-h*.6;g.beginPath();g.arc(z[0]+h*20,z[1]-h*28,13,0,7);g.fill();g.globalAlpha=1}else brush(z,h)}
  if(c!=cur){cur=c;$('cap').innerHTML=`<b>${D[L].s.length>4?D[L].s[c].c+' ':''}${s.n?s.n+'画目':'命点'}</b>${D[L].s[c].t}`;[...$('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==c))}}
-function ui(){$('play').textContent=on?'止める':'再生';$('slow').setAttribute('aria-pressed',slow);$('pen').setAttribute('aria-pressed',pen);[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==L))}
+function ui(){$('play').textContent=tr?'お手本':on?'止める':'再生';$('trace').textContent=tr?'練習をおわる':'なぞって練習する';$('trace').setAttribute('aria-pressed',!!tr);$('slow').hidden=!!tr;$('redo').hidden=!tr;cv.classList.toggle('trace',!!tr);cv.setAttribute('aria-label',tr?'梵字をなぞって練習する画面':'平筆で梵字を書くアニメーション');$('slow').setAttribute('aria-pressed',slow);$('pen').setAttribute('aria-pressed',pen);[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==L))}
 function tick(n){const dt=Math.min(60,n-last);last=n;if(on){t+=dt*(slow?.45:1);
   if(only>=0&&t>=T[only].end){t=T[only].end-1;on=false;only=-1;ui()}else if(t>P)t=0;draw()}requestAnimationFrame(tick)}
 $('tabs').innerHTML=D.map((k,i)=>`<button data-i="${i}" aria-label="${k.name} ${k.sub}">${k.name}</button>`).join('');
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){L=+b.dataset.i;t=0;only=-1;on=true;build()}};
-$('steps').onclick=e=>{const b=e.target.closest('button');if(b){only=+b.dataset.i;t=T[only].air;on=true;ui();draw()}};
-$('play').onclick=()=>{on=!on;only=-1;if(on&&t>=P-1)t=0;ui()};$('slow').onclick=()=>{slow=!slow;ui()};$('pen').onclick=()=>{pen=!pen;ui();draw()};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b&&tr){wipe(+b.dataset.i);draw()}else if(b){only=+b.dataset.i;t=T[only].air;on=true;ui();draw()}};
+const endTrace=()=>{tr=null;t=0;only=-1;on=true;cur=-1;reset();ui();draw()};
+$('trace').onclick=()=>{if(tr)endTrace();else{startTrace();ui();draw()}};$('redo').onclick=()=>{wipe(0);draw()};
+cv.onpointerdown=e=>{if(!tr||tr.fin||tr.id!==null||e.button)return;e.preventDefault();tr.id=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(_){}ink(...spot(e));draw()};
+cv.onpointermove=e=>{if(!tr||e.pointerId!==tr.id)return;const l=e.getCoalescedEvents?e.getCoalescedEvents():[];(l.length?l:[e]).forEach(p=>ink(...spot(p)));draw()};
+cv.onpointerup=cv.onpointercancel=e=>{if(!tr||e.pointerId!==tr.id)return;tr.id=null;lift();draw()};
+addEventListener('resize',()=>{if(tr)draw()});
+$('play').onclick=()=>{if(tr)return endTrace();on=!on;only=-1;if(on&&t>=P-1)t=0;ui()};$('slow').onclick=()=>{slow=!slow;ui()};$('pen').onclick=()=>{pen=!pen;ui();draw()};
 $('copy').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const n=$(b.dataset.c);let ok=true;
  try{await navigator.clipboard.writeText(n.textContent)}catch(_){ok=false;const q=document.createRange();q.selectNodeContents(n);const w=getSelection();w.removeAllRanges();w.addRange(q);try{ok=document.execCommand('copy')}catch(_){}}
  b.textContent=ok?'できた':'長押しで';setTimeout(()=>b.textContent='コピー',1500)};
@@ -145,6 +182,6 @@ $('copy').onclick=async e=>{const b=e.target.closest('button');if(!b)return;cons
    const q=r0*(1+.018*Math.sin(a*2+.6))+(noise(n+700,a*5)-.5)*(e>.8?9:3)-(1-Math.min(1,(6.5-a)/1.6))*(f-.5)*26,x=Math.cos(a)*q,y=Math.sin(a)*q;pen?c.lineTo(x,y):c.moveTo(x,y);pen=true}
   c.stroke()}}
 if(!on)t=1e5;build();
-window.__seek=(l,x,p)=>{L=l;pen=p;on=false;build();t=x<0?P:x;draw();return[P,T.map(s=>[s.a,s.b])]};
+window.__tr=()=>({tr,T,OX});window.__seek=(l,x,p)=>{L=l;pen=p;on=false;build();t=x<0?P:x;draw();return[P,T.map(s=>[s.a,s.b])]};
 requestAnimationFrame(tick)
 }</script></body></html>
